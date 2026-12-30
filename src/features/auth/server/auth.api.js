@@ -1,9 +1,4 @@
-import axios from "axios";
-
-const api = axios.create({
-  baseURL: "https://ai-interviewer-backend-2.onrender.com",
-  withCredentials: true,
-});
+import api from "../../../lib/api";
 
 export const register = async ({ username, email, password }) => {
   const response = await api.post("/api/auth/Register", {

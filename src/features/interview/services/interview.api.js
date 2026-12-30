@@ -1,75 +1,39 @@
-import axios from "axios";
-
-const api = axios.create({
-  baseURL: "https://ai-interviewer-backend-2.onrender.com",
-  withCredentials: true,
-});
+import api from "../../../lib/api";
 
 export const generateInterviewReport = async ({
   jobDescription,
   resumeFile,
-  selfDescription
+  selfDescription,
 }) => {
-
   const formData = new FormData();
 
   formData.append("jobDescription", jobDescription);
   formData.append("selfDescription", selfDescription);
   formData.append("resume", resumeFile);
 
+  const response = await api.post("/api/interview", formData);
 
-  try {
-
-    const response = await api.post(
-      "/api/interview",
-      formData
-    );
-
-    console.log("INTERVIEW API RESPONSE:", response.data);
-
-    return response.data;
-
-  } catch (error) {
-
-    console.error("========== INTERVIEW API ERROR ==========");
-    console.error("Status:", error.response?.status);
-    console.error("Response:", error.response?.data);
-    console.error("Message:", error.message);
-    console.error("========================================");
-
-    throw error;
-  }
+  return response.data;
 };
 
 export const getInterviewReportById = async (interviewID) => {
-  const response = await api.get(
-    `/api/interview/reports/${interviewID}`
-  );
+  const response = await api.get(`/api/interview/reports/${interviewID}`);
 
   return response.data;
 };
 
 export const getAllInterviewReports = async () => {
-  const response = await api.get(
-    `/api/interview/reports`
-  );
+  const response = await api.get("/api/interview/reports");
 
   return response.data;
 };
 
 export const generateResumePdf = async (interviewId) => {
-  const response = await fetch(
-    `https://ai-interviewer-backend-2.onrender.com/api/interview/resume/pdf/${interviewId}`,
-    {
-      method: "POST",
-      credentials: "include",
-    }
+  const response = await api.post(
+    `/api/interview/resume/pdf/${interviewId}`,
+    {},
+    { responseType: "blob" }
   );
 
-  if (!response.ok) {
-    const text = await response.text();
-    throw new Error(text || "Failed to generate resume PDF");
-  }
-
-  return await response.blob();
+  return response.data;
 };
