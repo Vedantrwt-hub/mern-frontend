@@ -5,17 +5,17 @@ import { useAuth } from "../hook/userAuth";
 const Register = () =>{
 
    const navigate = useNavigate()
-   const [usename , setusername] = useState("")
+   const [username , setusername] = useState("")
    const [email , setemail] = useState("")
    const [password , setpassword] = useState("")
 
    const {loading,handleregister} = useAuth()
 
-    const handleSubmit = async (e) =>{
-    e.preventDefault() 
-    await handleregister({username,email,password})
-    navigate()
-  }
+   const handleSubmit = async (e) => {
+  e.preventDefault()
+  await handleregister({ username, email, password })
+  navigate("/")
+}
 
   return (
       <main>  
